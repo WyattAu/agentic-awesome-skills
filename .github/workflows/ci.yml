@@ -27,6 +27,7 @@ jobs:
   pr-policy:
     if: github.event_name == 'pull_request' || inputs.canonical_sync_pr == true
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       primary_category: ${{ steps.intake.outputs.primary_category }}
       categories: ${{ steps.intake.outputs.categories }}
@@ -142,6 +143,7 @@ jobs:
   source-validation:
     if: github.event_name == 'pull_request' || inputs.canonical_sync_pr == true
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     needs: pr-policy
     outputs:
       preview_manifest_digest: ${{ steps.preview_manifest.outputs.manifest_digest }}
@@ -247,6 +249,7 @@ jobs:
   pr-evidence:
     if: github.event_name == 'pull_request' || inputs.canonical_sync_pr == true
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: pr-policy
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
@@ -345,6 +348,7 @@ jobs:
   artifact-preview:
     if: github.event_name == 'pull_request' || inputs.canonical_sync_pr == true
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: [pr-policy, source-validation]
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
@@ -444,6 +448,7 @@ jobs:
   main-validation-and-sync:
     if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.canonical_sync_pr != true && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:

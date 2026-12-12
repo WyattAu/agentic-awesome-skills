@@ -15,6 +15,7 @@ concurrency:
 jobs:
   review-state:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       configured: ${{ steps.state.outputs.configured }}
     env:
@@ -28,6 +29,7 @@ jobs:
     needs: review-state
     if: ${{ needs.review-state.outputs.configured == 'true' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       outcome: ${{ steps.outcome.outputs.outcome }}
     env:
@@ -134,6 +136,7 @@ jobs:
     needs: [review-state, review-attempt]
     if: ${{ always() && needs.review-attempt.result == 'success' && needs.review-attempt.outputs.outcome == 'reviewed' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -154,6 +157,7 @@ jobs:
     needs: [review-state, review-attempt]
     if: ${{ always() && (needs.review-state.outputs.configured != 'true' || (needs.review-attempt.result == 'success' && needs.review-attempt.outputs.outcome != 'reviewed')) }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:

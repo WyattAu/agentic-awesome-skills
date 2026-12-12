@@ -25,6 +25,7 @@ concurrency:
 jobs:
   plan:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     outputs:
       run-preview: ${{ steps.profile.outputs.run-preview }}
     steps:
