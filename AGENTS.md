@@ -106,3 +106,16 @@ moves before preparation. Never shrink the recorded scope to hide blockers.
 For a genuinely release-only task with no source PR batch, explicitly start a
 cycle with `--prs none` and verify it; no implicit no-cycle bypass is supported.
 The original batch inventory must include every PR in the authorized scope.
+
+
+## Where the truth lives
+
+| Concern | File |
+|---|---|
+| Skill catalog | `CATALOG.md` |
+| Skills index | `skills_index.json` |
+| Schemas | `schemas/` |
+| Changelog | `CHANGELOG.md` |
+| Contributing guide | `CONTRIBUTING.md` |
+| Security policy | `SECURITY.md` |
+| Documentation | `docs/` |
